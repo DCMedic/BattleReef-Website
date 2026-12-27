@@ -1,0 +1,30 @@
+.product-family, .development-status { background: #0a1c2e; border-block-start: 1px solid #24415a; }
+.product-family .section-heading, .development-status .section-heading { margin-bottom: 1.5rem; }
+.concept-disclaimer { max-width: 75ch; color: var(--text-muted); margin: 0 0 1.5rem; font-size: .9375rem; line-height: 1.65; }
+.product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.product-card { min-width: 0; overflow: hidden; border: 1px solid #29465e; border-radius: .75rem; background: #0d2236; }
+.product-card img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; background: #081522; }
+.product-card:first-child img { object-fit: cover; }
+.product-card-copy { display: grid; gap: .625rem; padding: clamp(1rem, 2.4vw, 1.5rem); }
+.product-card h3, .milestone-list h3 { font-size: 1.25rem; line-height: 1.3; margin: 0; }
+.product-card p, .milestone-list p, .ecosystem-modules { margin-top: 1.5rem; max-width: 75ch; }
+.ecosystem-modules h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.ecosystem-modules p { color: var(--text-muted); line-height: 1.65; font-size: .9375rem; }
+.development-note { margin: 0; color: var(--text-muted); line-height: 1.65; font-size: .9375rem; }
+.product-card .product-audience { color: var(--ice); font-weight: 600; }
+.product-card .product-stage, .milestone-list .product-stage { color: var(--action); font-size: .8125rem; font-weight: 650; line-height: 1.4; }
+.milestone-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.milestone-list article { min-width: 0; padding: clamp(1rem,2.4vw,1.5rem); display: flex; flex-direction: column; gap: .75rem; border: 1px solid #29465e; border-radius: .75rem; background: #0d2236; }
+.milestone-list .text-link { margin-top: auto; align-self: flex-start; }
+.development-note { margin-top: 1.5rem; max-width: 75ch; }
+.ecosystem-summary { background: #0a1c2e; border-block-start: 1px solid #24415a; }
+.ecosystem-summary .section-heading { margin-bottom: 1.5rem; }
+.ecosystem-summary .milestone-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: minmax(0,1fr); }
+  .product-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+}
+@media (max-width: 620px) {
+  .product-card { display: block; }
+  .product-grid, .milestone-list, .ecosystem-summary .milestone-list { grid-template-columns: minmax(0,1fr); }
+}

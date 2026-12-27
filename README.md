@@ -16,7 +16,7 @@ The production website for BattleReef, Ltd., built with React and Vite and deplo
 
 ## Public routes
 
-`/`, `/brmc`, `/marine-automation`, `/research`, `/cybersecurity`, `/open-source`, `/about`, and `/contact`.
+`/`, `/brmc`, `/mobile`, `/marine-automation`, `/research`, `/cybersecurity`, `/open-source`, `/about`, and `/contact`.
 
 Legacy `/portfolio` and `/services` paths permanently redirect to their current destinations.
 

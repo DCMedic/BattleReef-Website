@@ -8,13 +8,18 @@ const templatePath = path.join(dist, 'index.html')
 const pages = {
   '/': {
     title: 'BattleReef | Marine Automation & Ocean Technology',
-    description: 'BattleReef develops secure marine automation, telemetry, and cyber-physical systems for aquariums, aquaculture, research, and ocean operations.',
+    description: 'BattleReef develops secure marine automation, aquarium-management software, and research technology for aquariums, aquaculture, and ocean operations.',
     type: 'WebPage',
   },
   '/brmc': {
     title: 'BattleReef Marine Controller | BattleReef',
-    description: 'A secure, event-driven marine automation platform designed to observe, coordinate, and protect complex aquatic environments.',
-    type: 'SoftwareApplication',
+    description: 'Explore the BattleReef Marine Controller platform, prospective Consumer, Industrial and Enterprise concepts, and development progress.',
+    type: 'WebPage',
+  },
+  '/mobile': {
+    title: 'BattleReef Mobile | Aquarium Management',
+    description: 'Explore the offline-first BattleReef Mobile aquarium management app, beta candidate progress, and standalone product direction for iOS and Android.',
+    type: 'WebPage',
   },
   '/marine-automation': {
     title: 'Marine Automation | BattleReef',
