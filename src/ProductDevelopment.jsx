@@ -5,21 +5,25 @@ import industrial from './assets/concepts/industrial.webp'
 import enterprise from './assets/concepts/enterprise.webp'
 
 const concepts = [
-  { name: 'Consumer', image: consumer, alt: 'Prospective desktop marine controller with an integrated landscape touchscreen, sculpted base and blue accent', stage: 'Engineering candidate', audience: 'Advanced home aquariums and reef keepers', description: 'An approachable desktop controller with a touchscreen-first operator experience and a modular path to monitoring and equipment coordination. The enclosure and electronics are undergoing engineering review; the design is not released for manufacture.' },
-  { name: 'Industrial', image: industrial, alt: 'Prospective compact rackmount marine controller with dark chassis, front handles and narrow blue accent', stage: 'Hardware concept', audience: 'Aquaculture and technical installations', description: 'A compact rackmount direction for equipment rooms and distributed automation, emphasizing service access, integration with facility infrastructure and predictable operation.' },
+  { name: 'Consumer', image: consumer, alt: 'BattleReef consumer enclosure design with a landscape touchscreen and sculpted base beside a reef aquarium', width: 1248, height: 832, stage: 'Engineering candidate', audience: 'Advanced home aquariums and reef keepers', description: 'A desktop controller designed around a 10.1-inch touchscreen target, compact sculpted enclosure and a modular path to monitoring and equipment coordination. The enclosure and electronics are undergoing engineering review; the design is not released for manufacture.' },
+  { name: 'Industrial', image: industrial, alt: 'Prospective compact rackmount marine controller with dark chassis, front handles and narrow blue accent', stage: 'Hardware concept', audience: 'Aquaculture and technical installations', description: 'A compact 2U rackmount design direction for equipment rooms and distributed automation, emphasizing service access, integration with facility infrastructure and predictable operation.' },
   { name: 'Enterprise', image: enterprise, alt: 'Prospective larger rackmount controller with an integrated touchscreen and rack handles', stage: 'Hardware concept', audience: 'Public aquariums and complex facilities', description: 'A rack-based operator and control platform concept for demanding multi-system environments, with an emphasis on observability, maintainability, system coordination and independent evidence.' },
 ]
 
 export function ProductFamily() {
-  useEffect(() => { if (location.hash === '#product-family') document.getElementById('product-family')?.scrollIntoView() }, [])
+  useEffect(() => { if (location.hash === '#product-family') document.getElementById('product-family')?.scrollIntoView({ behavior: 'instant' }) }, [])
   return <section className="product-family section-pad" id="product-family" aria-labelledby="product-family-title">
     <div className="section-heading"><div><p className="eyebrow"><span/>Prospective hardware</p><h2 id="product-family-title">One platform. Three controller directions.</h2></div><p>BRMC is being developed as a shared control architecture with hardware suited to different operational environments.</p></div>
-    <p className="concept-disclaimer">Illustrative concept renderings, not photographs of manufactured products. Appearance, interfaces and specifications may change. None of these hardware variants is represented as commercially available or certified.</p>
+    <p className="concept-disclaimer">Illustrative concept renderings and enclosure visualizations, not evidence of manufactured products. Appearance, interfaces, dimensions and specifications may change. None of these hardware variants is represented as commercially available or certified.</p>
     <div className="product-grid">
-      {concepts.map(({ name, image, alt, stage, audience, description }) => <article className="product-card" key={name}>
-        <img src={image} alt={alt} width="1000" height="750" loading="lazy" decoding="async"/>
+      {concepts.map(({ name, image, alt, width = 1000, height = 750, stage, audience, description }) => <article className="product-card" key={name}>
+        <img src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
         <div className="product-card-copy"><p className="product-stage">{stage}</p><h3>BRMC {name}</h3><p className="product-audience">{audience}</p><p>{description}</p></div>
       </article>)}
+    </div>
+    <div className="ecosystem-modules">
+      <h3>Prospective modular ecosystem</h3>
+      <p>The controller designs are intended to work with a detachable touch console, power-management modules, dosing-pump modules, sensor hubs and expansion interfaces. These are planned product directions, with individual capabilities and compatibility subject to engineering and validation.</p>
     </div>
   </section>
 }
