@@ -94,6 +94,8 @@ function render(route, page) {
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeAttr(page.description)}" />`)
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`)
 
+  if (route !== '/') html = html.replace(/<link rel="preload" as="image"[^>]*>/, '')
+
   const schema = JSON.stringify(pageSchema(route, page)).replaceAll('<', '\\u003c')
   html = html.replace('</head>', `    <script id="battlereef-page-schema" type="application/ld+json">${schema}</script>\n  </head>`)
   return html
