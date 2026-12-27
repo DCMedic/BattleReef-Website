@@ -21,6 +21,31 @@ const pageData = {
     callouts: [['API & control plane','FastAPI'],['Telemetry','PostgreSQL + TimescaleDB'],['Messaging','MQTT + mTLS'],['Operator UI','React']],
     links: [['Explore controller concepts','#product-family'],['View BRMC on GitHub','https://github.com/DCMedic/BattleReef-Marine-Controller']]
   },
+  '/mobile-support': {
+    eyebrow: 'BattleReef Mobile · Beta 0.9.1', title: 'Mobile support', icon: Smartphone,
+    dek: 'Get help with your aquarium records, reminders and backups. If something goes wrong, keep the app installed and preserve your original files.',
+    links: [['Report a beta issue','mailto:contact@battlereef.com?subject=BattleReef%20Mobile%200.9.1%20feedback&body=Device%20and%20OS%3A%20%0ABuild%3A%20%0ASteps%3A%20%0AExpected%3A%20%0AObserved%3A%20%0AImpact%3A%20'],['Mobile privacy','/mobile-privacy']],
+    callouts: [['Version','0.9.1 · Build 2'],['Access','Internal testing'],['Records','On this device'],['Hardware','No equipment control']],
+    sections: [
+      ['Before you change devices','In More, export a BattleReef backup for each aquarium. Store the files privately. A CSV contains water tests only. Check for missing images and verify a restore before removing the app or clearing storage.'],
+      ['Restore a backup','Open More and choose Restore BattleReef backup. Select the original JSON file, check the tank name, counts and photo warnings, then restore as a new aquarium. Compare the result with the original. Check reminder schedules separately.'],
+      ['A reminder did not arrive','Check the active aquarium, due date, notification permission and device Focus settings. Use a separate timer for critical care. This beta cannot operate pumps, heaters or dosing equipment.'],
+      ['Report a problem privately','Email contact@battlereef.com with the app build, device, OS version, steps, expected result and what happened. Mention any data loss or accessibility barrier. Use sample records and redact screenshots. Never attach full backups, private photos, passwords or sign-in codes.']
+    ]
+  },
+  '/mobile-privacy': {
+    eyebrow: 'BattleReef Mobile · Beta 0.9.1', title: 'Mobile privacy', icon: ShieldCheck,
+    dek: 'Your aquarium records stay on your device during normal use. You decide when to export a copy or contact us for help.',
+    links: [['Ask about privacy','mailto:contact@battlereef.com?subject=BattleReef%20Mobile%20privacy'],['Mobile support','/mobile-support']],
+    callouts: [['Updated','December 27, 2026'],['Account','None required'],['Ads','None'],['BattleReef sync','Off']],
+    sections: [
+      ['What the app stores','BattleReef Mobile saves aquarium profiles, water tests, targets, tasks, inventory, observations, photos and related dates locally. It uses these records for trends and reminders. This beta has no BattleReef cloud sync, advertising or cross-app tracking.'],
+      ['Photos and reminders','The app asks to use your camera or photo library when you add a photo. It uses notification permission for local reminders. You can change permissions in device settings. A reminder may appear on your lock screen.'],
+      ['Backups and sharing','Exported files can include readable notes and images. Your chosen sharing destination and device backup provider may keep separate copies under their own policies. Platform diagnostics and beta feedback are subject to your device and testing settings.'],
+      ['Keeping and deleting data','Local records remain until removed or app storage is erased. Removing the app can permanently erase records. Keep a verified backup first if you need them. Delete exported files and cloud copies separately.'],
+      ['Contact and feedback','If you email us, we receive your address and the details you choose to include. We use them to respond and investigate the issue. Contact BattleReef at contact@battlereef.com to ask about access or deletion of support correspondence. Do not send aquarium backups.']
+    ]
+  },
   '/mobile': {
     eyebrow: 'Aquarium management', title: 'BattleReef Mobile',
     dek: 'An offline-first aquarium management app for iOS and Android, designed to make consistent care and recordkeeping accessible without connecting external equipment.', icon: Smartphone,
@@ -32,7 +57,7 @@ const pageData = {
       ['Privacy and distribution','The beta is designed around on-device data and no advertising or tracking. Privacy disclosures, platform permissions, accessibility, native signing, store review and beta feedback are release requirements.']
     ],
     callouts: [['Current candidate','0.9.1 beta'],['Target platforms','iOS + Android'],['Data model','Local-first'],['External hardware','No direct control']],
-    links: [['View Mobile development','https://github.com/DCMedic/BattleReef-Mobile'],['Explore BRMC','/brmc']]
+    links: [['Mobile support','/mobile-support'],['Mobile privacy','/mobile-privacy'],['View Mobile development','https://github.com/DCMedic/BattleReef-Mobile']]
   },
   '/marine-automation': {
     eyebrow: 'Marine automation', title: 'Engineering the whole aquatic system',

@@ -16,6 +16,16 @@ const pages = {
     description: 'Explore the BattleReef Marine Controller platform, prospective Consumer, Industrial and Enterprise concepts, and development progress.',
     type: 'WebPage',
   },
+  '/mobile-support': {
+    title: 'BattleReef Mobile Support | BattleReef',
+    description: 'Get help with local aquarium backups, restores, reminders and private beta feedback.',
+    type: 'WebPage',
+  },
+  '/mobile-privacy': {
+    title: 'BattleReef Mobile Privacy | BattleReef',
+    description: 'Learn how BattleReef Mobile handles aquarium records, photos, permissions, exports and support requests.',
+    type: 'WebPage',
+  },
   '/mobile': {
     title: 'BattleReef Mobile | Aquarium Management',
     description: 'Explore the offline-first BattleReef Mobile aquarium management app, beta candidate progress, and standalone product direction for iOS and Android.',

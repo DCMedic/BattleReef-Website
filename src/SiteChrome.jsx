@@ -57,11 +57,13 @@ export function SiteHeader({ path = '/' }) {
   </>
 }
 
+const helpLinks = [['/mobile-support', 'Mobile support'], ['/mobile-privacy', 'Mobile privacy']]
+
 export function SiteFooter() {
   return <footer>
     <div className="footer-brand"><a href="/" aria-label="BattleReef home"><BrandLogo sizes="180px" /></a><p>Marine automation · Cyber-physical systems · Research technology</p></div>
     <nav className="footer-links" aria-label="Footer navigation">
-      {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      {[...links, ...helpLinks].map(([href, label]) => <a key={href} href={href}>{label}</a>)}
       <a href="https://github.com/DCMedic" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
     <p className="copyright">© {new Date().getFullYear()} BattleReef, Ltd. All rights reserved.</p>
