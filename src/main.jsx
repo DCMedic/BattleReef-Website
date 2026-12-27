@@ -8,6 +8,7 @@ import './authority.css'
 import './brand-system.css'
 import './production-hardening.css'
 import './design-refinements.css'
+import './product-development.css'
 
 const rawPath = window.location.pathname.replace(/\/+$/, '') || '/'
 const authorityPaths = new Set(['/brmc', '/research', '/cybersecurity', '/contact'])

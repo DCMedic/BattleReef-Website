@@ -3,7 +3,8 @@ import { Menu, X } from 'lucide-react'
 import BrandLogo from './BrandLogo.jsx'
 
 const links = [
-  ['/brmc', 'Platform'],
+  ['/brmc', 'BRMC'],
+  ['/mobile', 'Mobile'],
   ['/marine-automation', 'Automation'],
   ['/research', 'Research'],
   ['/cybersecurity', 'Security'],

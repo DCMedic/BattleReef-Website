@@ -93,4 +93,16 @@ for (const route of manifest.routes.filter(route => route !== '/')) {
   if (html.includes('rel="preload" as="image"')) fail(`unused homepage logo preload remains on ${route}`)
 }
 
+// Product concepts and beta messaging must remain qualified.
+const product = fs.readFileSync(path.join(root, 'src', 'ProductDevelopment.jsx'), 'utf8')
+for (const name of ['consumer', 'industrial', 'enterprise']) {
+  if (!fs.existsSync(path.join(root, 'src', 'assets', 'concepts', name + '.webp'))) fail('missing product concept image: ' + name)
+}
+for (const phrase of ['Illustrative concept renderings', 'Beta candidate 0.9.0']) {
+  if (!product.includes(phrase)) fail('missing product development qualifier: ' + phrase)
+}
+if (!product.includes('not released for manufacture') || !product.includes('commercially available or certified')) fail('hardware release qualification missing')
+const mobilePage = fs.readFileSync(path.join(root, 'src', 'SitePages.jsx'), 'utf8')
+if (!mobilePage.includes("'/mobile'") || !mobilePage.includes('No direct control') || !mobilePage.includes('Beta candidate 0.9.0')) fail('mobile status or equipment-control boundary missing')
+
 if (!process.exitCode) console.log('Production verification passed.')

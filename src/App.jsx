@@ -55,7 +55,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow"><span /> Marine systems. Engineered differently.</p>
             <h1>Intelligent infrastructure for the <em>living ocean.</em></h1>
-            <p className="hero-lede">BattleReef develops secure marine automation, telemetry, and cyber-physical systems for aquariums, aquaculture, research, and demanding aquatic operations.</p>
+            <p className="hero-lede">BattleReef develops secure marine automation, aquarium-management software and research technology for home aquariums, aquaculture, public institutions and demanding aquatic operations.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="/brmc">Explore the platform <ArrowRight size={17} /></a>
               <a className="button button-ghost" href="https://github.com/DCMedic/BattleReef-Marine-Controller" target="_blank" rel="noreferrer"><Github size={17} /> View on GitHub</a>
@@ -76,8 +76,16 @@ function App() {
 
         <section className="platform section-pad" id="platform">
           <div className="platform-panel">
-            <div className="platform-copy"><p className="eyebrow"><span /> Flagship platform</p><h2>BattleReef Marine Controller</h2><p className="big-copy">An open, event-driven control platform designed to observe, coordinate, and protect complex marine environments.</p><p>BRMC combines telemetry, device control, automation, alerts, schedules, and operator workflows behind an API-driven architecture. Current engineering emphasizes authenticated device identity, mutually authenticated MQTT transport, role-based operator access, telemetry plausibility checks, append-only audit history, device-health scoring, and independent physical verification.</p><p>The goal is not merely remote control. The goal is trustworthy automation with enough evidence to distinguish a command being sent, a device claiming success, and the physical system actually behaving as intended.</p><a className="text-link" href="/brmc">Explore BRMC architecture <ChevronRight size={17} /></a></div>
+            <div className="platform-copy"><p className="eyebrow"><span /> Flagship platform</p><h2>BattleReef Marine Controller</h2><p className="big-copy">An open, event-driven control platform designed to observe, coordinate, and protect complex marine environments.</p><p>BRMC combines telemetry, device control, automation, alerts, schedules, and operator workflows behind an API-driven architecture. Current engineering emphasizes authenticated device identity, mutually authenticated MQTT transport, role-based operator access, telemetry plausibility checks, append-only audit history, device-health scoring, and independent physical verification.</p><p>The goal is not merely remote control. The goal is trustworthy automation with enough evidence to distinguish a command being sent, a device claiming success, and the physical system actually behaving as intended.</p><a className="text-link" href="/brmc">Explore BRMC hardware concepts and architecture <ChevronRight size={17} /></a></div>
             <div className="architecture-card"><div className="arch-title"><Database size={18} /><span>BRMC CORE ARCHITECTURE</span></div><div className="arch-flow"><div className="arch-node"><Radio /><span>FIELD</span><strong>Sensors & Nodes</strong></div><div className="flow-line"><i /><i /><i /></div><div className="arch-node core"><Bot /><span>CONTROL</span><strong>Event Engine</strong></div><div className="flow-line"><i /><i /><i /></div><div className="arch-node"><Activity /><span>OPERATIONS</span><strong>UI & Telemetry</strong></div></div><div className="stack-list">{stack.map(([name, purpose]) => <div key={name}><strong>{name}</strong><span>{purpose}</span></div>)}</div></div>
+          </div>
+        </section>
+
+        <section className="ecosystem-summary section-pad" aria-labelledby="ecosystem-title">
+          <div className="section-heading"><div><p className="eyebrow"><span/>Product development</p><h2 id="ecosystem-title">A connected vision, with distinct release paths.</h2></div><p>BattleReef is building control infrastructure and aquarium-management software in parallel, with clear boundaries between current capabilities and future plans.</p></div>
+          <div className="milestone-list">
+            <article><p className="product-stage">Hardware in development</p><h3>BRMC controller family</h3><p>Prospective Consumer, Industrial and Enterprise controllers share a secure software architecture. Concept hardware is not yet commercially available.</p><a className="text-link" href="/brmc#product-family">View the controller concepts <ArrowRight size={16}/></a></article>
+            <article><p className="product-stage">Beta candidate 0.9.0</p><h3>BattleReef Mobile</h3><p>Standalone, local-first aquarium care records and insights for iOS and Android. No direct equipment control in the initial release.</p><a className="text-link" href="/mobile">Explore Mobile and its progress <ArrowRight size={16}/></a></article>
           </div>
         </section>
 

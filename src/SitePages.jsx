@@ -1,15 +1,16 @@
 import Github from './GithubIcon.jsx'
 import {
   ArrowLeft, ArrowRight, Bot, Building2, FlaskConical,
-  ShieldCheck, Waves, Mail, Waypoints
+  ShieldCheck, Waves, Mail, Waypoints, Smartphone
 } from 'lucide-react'
 import { SiteHeader, SiteFooter } from './SiteChrome.jsx'
+import { ProductFamily, DevelopmentStatus } from './ProductDevelopment.jsx'
 
 const pageData = {
   '/brmc': {
     eyebrow: 'Flagship platform',
     title: 'BattleReef Marine Controller',
-    dek: 'A secure, event-driven marine automation platform designed to observe, coordinate, and protect complex aquatic environments.',
+    dek: 'Our secure, event-driven marine automation platform is advancing through software implementation and development of consumer, industrial and enterprise controller concepts.',
     icon: Bot,
     sections: [
       ['A control platform built around evidence', 'BRMC is designed to move beyond simple remote switching. The platform combines telemetry, device control, automation, schedules, alerts, and operator workflows while preserving enough evidence to understand what the system commanded, what a device reported, and what the physical environment actually did.'],
@@ -18,7 +19,20 @@ const pageData = {
       ['Designed for growth', 'The architecture is intended to support increasingly complex automation, distributed edge nodes, resilient local behavior, forecasting, anomaly detection, and research-grade telemetry without requiring a wholesale redesign of the platform.']
     ],
     callouts: [['API & control plane','FastAPI'],['Telemetry','PostgreSQL + TimescaleDB'],['Messaging','MQTT + mTLS'],['Operator UI','React']],
-    links: [['View BRMC on GitHub','https://github.com/DCMedic/BattleReef-Marine-Controller']]
+    links: [['Explore controller concepts','#product-family'],['View BRMC on GitHub','https://github.com/DCMedic/BattleReef-Marine-Controller']]
+  },
+  '/mobile': {
+    eyebrow: 'Aquarium management', title: 'BattleReef Mobile',
+    dek: 'An offline-first aquarium management app for iOS and Android, designed to make consistent care and recordkeeping accessible without connecting external equipment.', icon: Smartphone,
+    sections: [
+      ['Beta candidate 0.9.0','The public repository identifies the current candidate as version 0.9.0, build 1. The core MVP foundation and release configuration are in place. The next steps are authorized store-account setup, native builds, internal distribution and device testing. It is not yet represented as a public store release.'],
+      ['Care records wherever you are','The local-first foundation includes aquarium profiles, manual water-parameter logging, maintenance tasks and completion tracking. The beta documentation also describes local records, photo history, reminders and backup/restore. Core operation is designed to work without a cloud account.'],
+      ['Useful first, intelligent over time','The product direction is to build dependable care records before advanced analytics. Planned Basic and Pro tiers distinguish core recordkeeping from deeper analysis, with further insights and reporting subject to validation and release gates.'],
+      ['A clear hardware boundary','The initial application does not discover, pair with, command or control aquarium equipment. Future BRMC integration and Matter compatibility are planned only after the controller enters active production, with explicit authorization and controller-side safety policy.'],
+      ['Privacy and distribution','The beta is designed around on-device data and no advertising or tracking. Privacy disclosures, platform permissions, accessibility, native signing, store review and beta feedback are release requirements.']
+    ],
+    callouts: [['Current candidate','0.9.0 beta'],['Target platforms','iOS + Android'],['Data model','Local-first'],['External hardware','No direct control']],
+    links: [['View Mobile development','https://github.com/DCMedic/BattleReef-Mobile'],['Explore BRMC','/brmc']]
   },
   '/marine-automation': {
     eyebrow: 'Marine automation', title: 'Engineering the whole aquatic system',
@@ -35,7 +49,7 @@ const pageData = {
     eyebrow: 'Research & engineering', title: 'From marine automation to marine intelligence',
     dek: 'A durable telemetry foundation creates the conditions for forecasting, anomaly detection, reproducible experimentation, and better operational decisions.', icon: FlaskConical,
     sections: [
-      ['Research-ready telemetry','Time-series data should remain attributable, queryable, and useful after the moment of collection. BattleReef is structuring telemetry so trends, interventions, equipment behavior, and environmental response can be studied together.'],
+      ['Research-ready telemetry','The BRMC software foundation preserves time-series readings, quality state and device evidence. Our research direction is to connect those records with interventions, equipment behavior and environmental response for reproducible analysis.'],
       ['Anomaly detection','Equipment-health analytics and environmental anomaly detection can help identify developing problems before they become obvious failures. The objective is decision support grounded in observable evidence, not opaque automation.'],
       ['Forecasting and decision support','Longitudinal water-quality and equipment datasets can support forecasting models that help operators understand likely trajectories and evaluate whether intervention is warranted.'],
       ['Field and institutional research','Resilient edge operation, durable data collection, and open interfaces can support controlled experiments, public aquariums, aquaculture operations, and field deployments where connectivity and maintenance windows are constrained.']
@@ -58,20 +72,21 @@ const pageData = {
     dek: 'BattleReef uses open-source development to make architecture, interfaces, and engineering decisions easier to examine, test, extend, and improve.', icon: Github,
     sections: [
       ['Open architecture','Documented interfaces and modular services make it possible to integrate new sensors, devices, analytical services, and operator experiences without abandoning the core platform.'],
-      ['Engineering in public','Repository history, issues, architecture decisions, and implementation changes provide a transparent record of how the system evolves and why.'],
+      ['Engineering in public','The public BRMC and BattleReef Mobile repositories document implementation, architecture, testing and development progress. Physical controller designs remain prospective; software visibility is not a claim that hardware manufacturing or certification is complete.'],
       ['A platform for experimentation','Researchers, engineers, aquarists, and operators can use the codebase as a foundation for new control strategies, integrations, analytics, and deployment models.'],
       ['Interoperability over lock-in','The long-term objective is a marine technology ecosystem where operators own their data and can choose, replace, or extend components without surrendering the system to a closed vendor stack.']
     ],
     callouts: [['Source','Inspectable'],['Interfaces','Documented'],['Data','Operator-owned'],['Design','Extensible']],
-    links: [['Explore BattleReef on GitHub','https://github.com/DCMedic']]
+    links: [['Explore BRMC on GitHub','https://github.com/DCMedic/BattleReef-Marine-Controller'],['Explore Mobile on GitHub','https://github.com/DCMedic/BattleReef-Mobile']]
   },
   '/about': {
     eyebrow: 'BattleReef, Ltd.', title: 'Marine engineering where software meets seawater',
     dek: 'BattleReef develops secure marine automation and research technology for environments where water quality, uptime, data, and trustworthy control all matter.', icon: Building2,
     sections: [
       ['Why BattleReef exists','Living aquatic environments depend on physical infrastructure, sensing, networking, software, data, and human decisions at the same time. BattleReef exists to engineer those layers together instead of treating them as unrelated products.'],
-      ['Engineering direction','The company is evolving toward secure, observable, open marine infrastructure that can support advanced aquaria, public institutions, aquaculture, marine research, and ocean-technology experimentation.'],
+      ['Engineering direction','BattleReef is developing a shared marine automation architecture, prospective consumer, industrial and enterprise BRMC hardware, and a standalone aquarium-management mobile application. These product tracks advance at different rates and share an emphasis on trustworthy data, interoperability and maintainability.'],
       ['Design philosophy','BattleReef favors modular architecture, durable telemetry, explicit trust, predictable failure behavior, and evidence-driven operations. The objective is infrastructure that remains understandable as it becomes more capable.'],
+      ['Current priorities','Advance the BRMC software foundation, close the hardware engineering and prototype validation gates, prepare BattleReef Mobile for controlled beta distribution, and build the evidence layer for future research and analytics. These are development goals, not claims of deployed products.'],
       ['Long-term vision','The larger goal is an engineering and research platform where automation can be explained, device identity is explicit, environmental history is durable, and advanced analytics can improve decisions without hiding how those decisions were reached.']
     ],
     callouts: [['Focus','Marine systems'],['Method','Systems engineering'],['Foundation','Open architecture'],['Direction','Research technology']]
@@ -102,9 +117,11 @@ export function SitePage({ path, authority }) {
         <div className="detail-hero-art"><div className="detail-icon-ring"><Icon size={74} strokeWidth={1.15}/></div></div>
       </section>
       <section className="detail-callouts section-pad">{page.callouts.map(([k,v])=><article key={k}><strong>{k}</strong><p>{v}</p></article>)}</section>
+      {path === '/brmc' && <ProductFamily/>}
       <section className="detail-sections section-pad">{page.sections.map(([heading,text])=><article key={heading}><div><h2>{heading}</h2><p>{text}</p></div></article>)}</section>
       {authority}
-      <section className="detail-cta section-pad"><div><p className="eyebrow"><span/>BattleReef</p><h2>Engineering for the living ocean.</h2></div><div><p>Explore the platform, research direction, and open engineering work behind BattleReef.</p><div className="detail-cta-links"><a href="/brmc">BRMC</a><a href="/research">Research</a><a href="/open-source">Open Source</a><a href="/contact">Collaborate</a></div></div></section>
+      {path === '/brmc' && <DevelopmentStatus/>}
+      <section className="detail-cta section-pad"><div><p className="eyebrow"><span/>BattleReef</p><h2>Engineering for the living ocean.</h2></div><div><p>Explore the platform, research direction, and open engineering work behind BattleReef.</p><div className="detail-cta-links"><a href="/brmc">BRMC</a><a href="/mobile">Mobile</a><a href="/research">Research</a><a href="/open-source">Open Source</a><a href="/contact">Collaborate</a></div></div></section>
     </main>
     <SiteFooter />
   </div>
