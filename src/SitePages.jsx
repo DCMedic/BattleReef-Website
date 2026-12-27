@@ -1,10 +1,9 @@
 import Github from './GithubIcon.jsx'
-import { useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Bot, Building2, FlaskConical,
-  Menu, ShieldCheck, Waves, X, Mail, Waypoints
+  ShieldCheck, Waves, Mail, Waypoints
 } from 'lucide-react'
-import BrandLogo from './BrandLogo.jsx'
+import { SiteHeader, SiteFooter } from './SiteChrome.jsx'
 
 const pageData = {
   '/brmc': {
@@ -41,7 +40,7 @@ const pageData = {
       ['Forecasting and decision support','Longitudinal water-quality and equipment datasets can support forecasting models that help operators understand likely trajectories and evaluate whether intervention is warranted.'],
       ['Field and institutional research','Resilient edge operation, durable data collection, and open interfaces can support controlled experiments, public aquariums, aquaculture operations, and field deployments where connectivity and maintenance windows are constrained.']
     ],
-    callouts: [['R1','Anomaly detection'],['R2','Water-quality forecasting'],['R3','Edge resilience'],['R4','Human-centered operations']]
+    callouts: [['Anomaly detection','Equipment health'],['Forecasting','Water quality'],['Edge resilience','Data continuity'],['Human factors','Operator experience']]
   },
   '/cybersecurity': {
     eyebrow: 'Cybersecurity', title: 'Security is part of the control architecture',
@@ -91,36 +90,26 @@ const pageData = {
   }
 }
 
-function PageHeader({ menuOpen, setMenuOpen }) {
-  return <header className="site-header page-site-header">
-    <a className="brand brand-legacy" href="/" aria-label="BattleReef home"><BrandLogo loading="eager" fetchPriority="low" sizes="(max-width: 560px) 175px, (max-width: 900px) 180px, 210px" /></a>
-    <button className="menu-button" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(v=>!v)}>{menuOpen ? <X size={24}/> : <Menu size={24}/>}</button>
-    <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Primary navigation">
-      <a href="/brmc">BRMC</a><a href="/marine-automation">Automation</a><a href="/research">Research</a><a href="/cybersecurity">Cybersecurity</a><a href="/about">About</a><a className="nav-cta" href="/contact">Collaborate</a>
-    </nav>
-  </header>
-}
-
-export function SitePage({ path }) {
+export function SitePage({ path, authority }) {
   const page = pageData[path]
-  const [menuOpen, setMenuOpen] = useState(false)
   if (!page) return <NotFound />
   const Icon = page.icon
   return <div className="site-shell detail-page">
-    <PageHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
-    <main>
+    <SiteHeader path={path}/>
+    <main id="main-content" tabIndex={-1}>
       <section className="detail-hero section-pad">
-        <div className="detail-hero-copy"><a className="back-link" href="/"><ArrowLeft size={16}/> Home</a><p className="eyebrow"><span/>{page.eyebrow}</p><h1>{page.title}</h1><p className="detail-dek">{page.dek}</p>{page.links?.length ? <div className="hero-actions">{page.links.map(([label,url])=><a key={label} className="button button-primary" href={url} target={url.startsWith('http')?'_blank':undefined} rel={url.startsWith('http')?'noreferrer':undefined}>{label}<ArrowRight size={17}/></a>)}</div>:null}</div>
-        <div className="detail-hero-art"><div className="detail-icon-ring"><Icon size={74} strokeWidth={1.15}/></div><BrandLogo variant="mark" decorative priority sizes="(max-width: 560px) 240px, 480px" /></div>
+        <div className="detail-hero-copy"><a className="back-link" href="/"><ArrowLeft size={16}/> Home</a><p className="eyebrow"><span/>{page.eyebrow}</p><h1>{page.title}</h1><p className="detail-dek">{page.dek}</p>{page.links?.length ? <div className="hero-actions">{page.links.map(([label,url],i)=><a key={label} className={i === 0 ? "button button-primary" : "button button-ghost"} href={url} target={url.startsWith('http')?'_blank':undefined} rel={url.startsWith('http')?'noreferrer':undefined}>{label}<ArrowRight size={17}/></a>)}</div>:null}</div>
+        <div className="detail-hero-art"><div className="detail-icon-ring"><Icon size={74} strokeWidth={1.15}/></div></div>
       </section>
-      <section className="detail-callouts section-pad">{page.callouts.map(([k,v],i)=><article key={k}><span>0{i+1}</span><strong>{k}</strong><p>{v}</p></article>)}</section>
-      <section className="detail-sections section-pad">{page.sections.map(([heading,text],i)=><article key={heading}><div className="detail-number">{String(i+1).padStart(2,'0')}</div><div><h2>{heading}</h2><p>{text}</p></div></article>)}</section>
+      <section className="detail-callouts section-pad">{page.callouts.map(([k,v])=><article key={k}><strong>{k}</strong><p>{v}</p></article>)}</section>
+      <section className="detail-sections section-pad">{page.sections.map(([heading,text])=><article key={heading}><div><h2>{heading}</h2><p>{text}</p></div></article>)}</section>
+      {authority}
       <section className="detail-cta section-pad"><div><p className="eyebrow"><span/>BattleReef</p><h2>Engineering for the living ocean.</h2></div><div><p>Explore the platform, research direction, and open engineering work behind BattleReef.</p><div className="detail-cta-links"><a href="/brmc">BRMC</a><a href="/research">Research</a><a href="/open-source">Open Source</a><a href="/contact">Collaborate</a></div></div></section>
     </main>
-    <footer><div className="footer-brand"><BrandLogo sizes="230px"/><p>Marine Automation · Cyber-Physical Systems · Research Technology</p></div><div className="footer-links"><a href="/brmc">BRMC</a><a href="/marine-automation">Automation</a><a href="/research">Research</a><a href="/cybersecurity">Security</a><a href="/about">About</a></div><p className="copyright">© {new Date().getFullYear()} BattleReef, Ltd. All rights reserved.</p></footer>
+    <SiteFooter />
   </div>
 }
 
-function NotFound(){return <div className="site-shell detail-page"><PageHeader menuOpen={false} setMenuOpen={()=>{}}/><main><section className="detail-hero section-pad"><div className="detail-hero-copy"><p className="eyebrow"><span/>404</p><h1>That route is beyond the reef.</h1><p className="detail-dek">The page you requested does not exist or has moved.</p><a className="button button-primary" href="/">Return home <ArrowRight size={17}/></a></div><div className="detail-hero-art"><div className="detail-icon-ring"><Waypoints size={74} strokeWidth={1.15}/></div></div></section></main></div>}
+function NotFound(){return <div className="site-shell detail-page"><SiteHeader /><main id="main-content" tabIndex={-1}><section className="detail-hero section-pad"><div className="detail-hero-copy"><p className="eyebrow"><span/>404</p><h1>That route is beyond the reef.</h1><p className="detail-dek">The page you requested does not exist or has moved.</p><a className="button button-primary" href="/">Return home <ArrowRight size={17}/></a></div><div className="detail-hero-art"><div className="detail-icon-ring"><Waypoints size={74} strokeWidth={1.15}/></div></div></section></main><SiteFooter /></div>}
 
 export const validSitePaths = Object.keys(pageData)

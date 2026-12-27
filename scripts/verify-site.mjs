@@ -79,4 +79,18 @@ for (const requiredLayer of [
 if (!brandCss.includes('backdrop-filter: none')) fail('hero card opacity protection missing')
 if (brandCss.includes('#e7f8ff') || brandCss.includes('#b8e3f5')) fail('light logo-panel treatment is still configured')
 
+// Homepage sections must not depend on a secondary-route CSS import.
+if (!mainSource.includes("import './expansion.css'")) fail('shared homepage expansion styles are not loaded on the home route')
+const chrome = fs.readFileSync(path.join(root, 'src', 'SiteChrome.jsx'), 'utf8')
+for (const route of manifest.routes.filter(route => route !== '/')) {
+  if (!chrome.includes(`['${route}',`)) fail(`shared navigation missing ${route}`)
+}
+if (!chrome.includes('aria-current') || !chrome.includes('aria-controls') || !chrome.includes('skip-link')) fail('shared navigation accessibility contract missing')
+const app = fs.readFileSync(path.join(root, 'src', 'App.jsx'), 'utf8')
+if (!app.includes('SAMPLE TELEMETRY') || app.includes('LIVE SYSTEM')) fail('illustrative homepage telemetry must be labeled as non-live')
+for (const route of manifest.routes.filter(route => route !== '/')) {
+  const html = fs.readFileSync(path.join(dist, route.slice(1), 'index.html'), 'utf8')
+  if (html.includes('rel="preload" as="image"')) fail(`unused homepage logo preload remains on ${route}`)
+}
+
 if (!process.exitCode) console.log('Production verification passed.')
