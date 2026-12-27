@@ -25,13 +25,13 @@ const pageData = {
     eyebrow: 'Aquarium management', title: 'BattleReef Mobile',
     dek: 'An offline-first aquarium management app for iOS and Android, designed to make consistent care and recordkeeping accessible without connecting external equipment.', icon: Smartphone,
     sections: [
-      ['Beta candidate 0.9.0','The public repository identifies the current candidate as version 0.9.0, build 1. The core MVP foundation and release configuration are in place. The next steps are authorized store-account setup, native builds, internal distribution and device testing. It is not yet represented as a public store release.'],
+      ['Beta candidate 0.9.1','Build 2 is in internal validation. We have compiled the app for iPhone and iPad simulators and built an Android test package. Physical device testing and store distribution are still ahead. The beta is not publicly available.'],
       ['Care records wherever you are','The local-first foundation includes aquarium profiles, manual water-parameter logging, maintenance tasks and completion tracking. The beta documentation also describes local records, photo history, reminders and backup/restore. Core operation is designed to work without a cloud account.'],
       ['Useful first, intelligent over time','The product direction is to build dependable care records before advanced analytics. Planned Basic and Pro tiers distinguish core recordkeeping from deeper analysis, with further insights and reporting subject to validation and release gates.'],
       ['A clear hardware boundary','The initial application does not discover, pair with, command or control aquarium equipment. Future BRMC integration and Matter compatibility are planned only after the controller enters active production, with explicit authorization and controller-side safety policy.'],
       ['Privacy and distribution','The beta is designed around on-device data and no advertising or tracking. Privacy disclosures, platform permissions, accessibility, native signing, store review and beta feedback are release requirements.']
     ],
-    callouts: [['Current candidate','0.9.0 beta'],['Target platforms','iOS + Android'],['Data model','Local-first'],['External hardware','No direct control']],
+    callouts: [['Current candidate','0.9.1 beta'],['Target platforms','iOS + Android'],['Data model','Local-first'],['External hardware','No direct control']],
     links: [['View Mobile development','https://github.com/DCMedic/BattleReef-Mobile'],['Explore BRMC','/brmc']]
   },
   '/marine-automation': {

@@ -85,7 +85,7 @@ function App() {
           <div className="section-heading"><div><p className="eyebrow"><span/>Product development</p><h2 id="ecosystem-title">A connected vision, with distinct release paths.</h2></div><p>BattleReef is building control infrastructure and aquarium-management software in parallel, with clear boundaries between current capabilities and future plans.</p></div>
           <div className="milestone-list">
             <article><p className="product-stage">Hardware in development</p><h3>BRMC controller family</h3><p>Prospective Consumer, Industrial and Enterprise controllers share a secure software architecture. Concept hardware is not yet commercially available.</p><a className="text-link" href="/brmc#product-family">View the controller concepts <ArrowRight size={16}/></a></article>
-            <article><p className="product-stage">Beta candidate 0.9.0</p><h3>BattleReef Mobile</h3><p>Standalone, local-first aquarium care records and insights for iOS and Android. No direct equipment control in the initial release.</p><a className="text-link" href="/mobile">Explore Mobile and its progress <ArrowRight size={16}/></a></article>
+            <article><p className="product-stage">Beta candidate 0.9.1</p><h3>BattleReef Mobile</h3><p>Standalone, local-first aquarium care records and insights for iOS and Android. No direct equipment control in the initial release.</p><a className="text-link" href="/mobile">Explore Mobile and its progress <ArrowRight size={16}/></a></article>
           </div>
         </section>
 
